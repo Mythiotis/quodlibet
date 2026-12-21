@@ -10,15 +10,17 @@ declare
   v_code text := upper(substr(md5(random()::text), 1, 10));
 begin
   insert into public.invites (code) values (v_code);
+  -- Token-Spalten als '' statt NULL, sonst scheitert ein echter Login über GoTrue
   insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
-                          raw_app_meta_data, raw_user_meta_data, created_at, updated_at)
+                          raw_app_meta_data, raw_user_meta_data, created_at, updated_at,
+                          confirmation_token, recovery_token, email_change_token_new, email_change)
   values ('00000000-0000-0000-0000-000000000000', v_id, 'authenticated', 'authenticated',
           p_username || '@users.quodlibet.invalid',
           extensions.crypt('test1234', extensions.gen_salt('bf')), now(),
           '{"provider":"email","providers":["email"]}',
           jsonb_build_object('username', p_username, 'display_name', coalesce(p_display, p_username),
                              'invite_code', v_code),
-          now(), now());
+          now(), now(), '', '', '', '');
   return v_id;
 end $$;
 

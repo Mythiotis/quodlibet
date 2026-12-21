@@ -101,6 +101,8 @@ export type AnswerResult = {
   source_url: string | null;
   source_note: string | null;
   next: "continue" | "choose" | "turn_over" | "finished";
+  /** Antwort des Gegners auf dieselbe Frage, falls er sie schon gespielt hat */
+  opp: { choice: number | null; correct: boolean; time_ms: number; name: string } | null;
 };
 
 export type LeaderboardRow = {

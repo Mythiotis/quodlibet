@@ -16,12 +16,15 @@ export async function loadProfile() {
     auth.profile = null;
     return;
   }
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("profiles")
     .select("id, username, display_name, avatar_emoji, avatar_color, elo, is_admin")
     .eq("id", uid)
-    .single();
+    .maybeSingle();
   auth.profile = (data as MyProfile) ?? null;
+  // Sitzung zu einem nicht (mehr) existierenden Konto → sauber abmelden
+  // (nur wenn die Abfrage selbst geklappt hat – nicht bei Netzwerkfehlern)
+  if (!data && !error) await supabase.auth.signOut();
 }
 
 export async function initAuth() {

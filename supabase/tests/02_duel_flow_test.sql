@@ -43,8 +43,30 @@ select is(public.get_duel(:'duel'::uuid) -> 'rounds' -> 0 -> 'questions' -> 0 ->
 select is((public.get_duel(:'duel'::uuid) -> 'score' ->> 'me')::int, 0, 'Punktestand erst nach beidseitiger Runde');
 select tests.logout();
 
+-- ------------------------------------------------------------------ Gegnerantwort direkt nach eigener Antwort
+select tests.login_as(:'b'::uuid);
+select public.next_question(:'duel'::uuid) as bq \gset
+select tests.logout();
+select correct_index as bc from public.questions where id = ((:'bq'::jsonb) ->> 'question_id')::bigint \gset
+select tests.login_as(:'b'::uuid);
+select ok(not ((:'bq'::jsonb) ? 'opp'), 'vor der Abgabe keine Gegnerantwort');
+select public.submit_answer(:'duel'::uuid, 1::smallint, 1::smallint, ((:'bc'::int + 1) % 4)::smallint) as br \gset
+select is(((:'br'::jsonb) -> 'opp' ->> 'correct')::boolean, true, 'nach der Abgabe: Annas (richtige) Antwort sofort sichtbar');
+select is((:'br'::jsonb) -> 'opp' ->> 'name', 'anna', 'mit Gegnernamen');
+select is(((:'br'::jsonb) -> 'opp' ->> 'choice')::int, :'bc'::int, 'Annas gewählter Index');
+select is(jsonb_array_length(public.get_duel(:'duel'::uuid) -> 'rounds' -> 0 -> 'questions'), 1,
+  'Ben sieht nur die schon beantwortete Frage');
+select isnt(public.get_duel(:'duel'::uuid) -> 'rounds' -> 0 -> 'questions' -> 0 -> 'opp', 'null'::jsonb,
+  'Duell-Übersicht zeigt Annas Antwort auf Frage 1');
+select tests.logout();
+-- Anna (erste Spielerin) hat bei ihrer Abgabe nichts vom Gegner gesehen
+select tests.login_as(:'a'::uuid);
+select is((public.get_duel(:'duel'::uuid) -> 'rounds' -> 0 -> 'questions' -> 1 -> 'opp'), 'null'::jsonb,
+  'Anna sieht Bens Frage 2 noch nicht (nicht beantwortet)');
+select tests.logout();
+
 -- ------------------------------------------------------------------ Zug 2: Ben spielt R1 + wählt/spielt R2
-select is(tests.play_turn(:'duel'::uuid, :'b'::uuid, 'f'), 6, 'Ben spielt R1 und R2 (6 Fragen)');
+select is(tests.play_turn(:'duel'::uuid, :'b'::uuid, 'f'), 5, 'Ben spielt Rest von R1 und R2 (5 Fragen)');
 select is((select current_turn from public.duels where id = :'duel'), :'a'::uuid, 'danach ist Anna dran');
 select is((select chooser_id from public.duel_rounds where duel_id = :'duel' and round_no = 2), :'b'::uuid,
   'R2 wählt Ben');

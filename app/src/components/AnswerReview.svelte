@@ -51,6 +51,7 @@
       </div>
     {/each}
     {#if myChoice === null}<p class="small muted">⏰ Du hattest keine Antwort gegeben (Zeit abgelaufen).</p>{/if}
+    {#if oppChoice === null}<p class="small muted">⏰ {oppName} hatte keine Antwort gegeben.</p>{/if}
   </div>
 
   {#if explanation}

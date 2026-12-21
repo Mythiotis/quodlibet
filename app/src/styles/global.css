@@ -26,6 +26,7 @@
   --radius-s: 12px;
   --radius: 20px;
   --radius-l: 28px;
+  --on-accent: #ffffff;
   --shadow: 0 6px 20px rgba(143, 116, 209, 0.16);
   --shadow-press: 0 2px 8px rgba(143, 116, 209, 0.2);
 
@@ -49,6 +50,7 @@
     --correct-fg: #9fe3c4;
     --wrong-bg: #4d2232;
     --wrong-fg: #ffb3c1;
+    --on-accent: #1f1a2e;
     --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
     --shadow-press: 0 2px 8px rgba(0, 0, 0, 0.4);
     color-scheme: dark;
@@ -104,7 +106,7 @@ a { color: var(--lilac-strong); }
   padding: 14px 22px;
   font: inherit;
   font-weight: 700;
-  color: #fff;
+  color: var(--on-accent);
   background: var(--lilac-strong);
   box-shadow: var(--shadow);
   cursor: pointer;

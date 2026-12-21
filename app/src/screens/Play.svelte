@@ -149,11 +149,18 @@
       {/each}
     </div>
   {:else if q && result}
-    <div class="center">
-      <Owl mood={result.is_correct ? "happy" : "sad"} size={90} />
-      <h1 class:ok={result.is_correct} class:bad={!result.is_correct}>
-        {result.is_correct ? "Richtig!" : result.timed_out ? "Zeit abgelaufen" : "Leider falsch"}
-      </h1>
+    <div class="verdict">
+      <Owl mood={result.is_correct ? "happy" : "sad"} size={56} />
+      <div>
+        <h1 class:ok={result.is_correct} class:bad={!result.is_correct}>
+          {result.is_correct ? "Richtig!" : result.timed_out ? "Zeit abgelaufen" : "Leider falsch"}
+        </h1>
+        {#if result.opp}
+          <span class="opp-line" class:ok={result.opp.correct} class:bad={!result.opp.correct}>
+            {result.opp.name}: {result.opp.choice === null ? "Zeit abgelaufen ⏰" : result.opp.correct ? (result.is_correct ? "auch richtig ✓" : "richtig ✓") : (result.is_correct ? "falsch ✗" : "auch falsch ✗")}
+          </span>
+        {/if}
+      </div>
     </div>
     <div class="card">
       <AnswerReview
@@ -162,20 +169,36 @@
         answers={answersInOriginalOrder}
         correctIndex={result.correct_index}
         myChoice={result.chosen_index}
+        oppChoice={result.opp ? result.opp.choice : undefined}
+        oppName={result.opp?.name ?? ""}
         explanation={result.explanation}
         sourceUrl={result.source_url}
         sourceNote={result.source_note}
         order={q.answers.map((a) => a.index)}
       />
     </div>
-    <button class="btn" disabled={busy} onclick={load}>{nextLabel}</button>
+    <!-- Weiter-Knopf immer erreichbar, ohne zu scrollen -->
+    <div class="next-bar">
+      <button class="btn" disabled={busy} onclick={load}>{nextLabel}</button>
+    </div>
   {:else if busy}
     <p class="center muted">Lade…</p>
   {/if}
 </div>
 
 <style>
-  .play { padding-bottom: calc(24px + var(--safe-bottom)); }
+  .play { padding-bottom: calc(110px + var(--safe-bottom)); }
+  .verdict { display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .verdict h1 { margin: 0; }
+  .opp-line { font-weight: 700; font-size: 0.95rem; }
+  .opp-line.ok { color: var(--mint-strong); }
+  .opp-line.bad { color: var(--rose-strong); }
+  .next-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    padding: 12px 16px calc(12px + var(--safe-bottom));
+    background: linear-gradient(to top, var(--bg) 70%, transparent);
+  }
+  .next-bar .btn { max-width: 528px; margin: 0 auto; display: block; animation: pop 0.2s ease; }
   .cat {
     display: flex; align-items: center; gap: 14px;
     border: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; width: 100%;
