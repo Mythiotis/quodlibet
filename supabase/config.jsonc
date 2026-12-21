@@ -452,7 +452,8 @@
   // Edge Functions: JWT-Prüfung erfolgt im Code (neue publishable/secret Keys).
   "functions": {
     "redeem-invite": { "verify_jwt": false },
-    "admin-users": { "verify_jwt": false }
+    "admin-users": { "verify_jwt": false },
+    "push-dispatch": { "verify_jwt": false }
   },
 
   "edge_runtime": {

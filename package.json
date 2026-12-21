@@ -15,8 +15,10 @@
   },
   "devDependencies": {
     "@supabase/supabase-js": "^2.121.0",
+    "http_ece": "^1.2.3",
     "supabase": "^3.7.0",
     "tsx": "^4.23.16",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "web-push": "^4.0.0"
   }
 }

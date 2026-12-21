@@ -5,6 +5,7 @@
   import Avatar from "../components/Avatar.svelte";
   import Owl from "../components/Owl.svelte";
   import InstallHint from "../components/InstallHint.svelte";
+  import PushToggle from "../components/PushToggle.svelte";
 
   let duels = $state<DuelListItem[]>([]);
   let loading = $state(true);
@@ -56,6 +57,8 @@
   </header>
 
   <a class="btn peach big" href="#/new">⚔️ Neues Duell</a>
+
+  <PushToggle compact />
 
   {#if error}<div class="error">{error}</div>{/if}
 

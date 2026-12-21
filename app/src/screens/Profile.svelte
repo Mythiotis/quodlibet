@@ -4,6 +4,8 @@
   import { errorMessage } from "../lib/api";
   import Avatar from "../components/Avatar.svelte";
   import InstallHint from "../components/InstallHint.svelte";
+  import PushToggle from "../components/PushToggle.svelte";
+  import { disablePush } from "../lib/push";
 
   const EMOJIS = ["🦉", "🦊", "🐻", "🐼", "🐨", "🐯", "🦁", "🐸", "🐙", "🦄", "🐝", "🐢",
                   "🐧", "🦔", "🐳", "🦜", "🌻", "🍀", "🍄", "⭐", "🎓", "📚", "🧠", "☕"];
@@ -43,6 +45,8 @@
   }
 
   async function logout() {
+    // Benachrichtigungen dieses Geräts gehören zum Konto – beim Abmelden lösen
+    await disablePush().catch(() => {});
     await supabase.auth.signOut();
   }
 </script>
@@ -82,10 +86,7 @@
     {#if msg}<div class="notice">{msg}</div>{/if}
     {#if error}<div class="error">{error}</div>{/if}
 
-    <div class="card stack">
-      <h2>🔔 Benachrichtigungen</h2>
-      <p class="small muted">Kommt in Kürze: Push bei „Du bist dran“ und neuen Herausforderungen.</p>
-    </div>
+    <PushToggle />
 
     <InstallHint />
 

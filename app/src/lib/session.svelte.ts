@@ -1,6 +1,7 @@
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "./supabase";
 import type { Profile } from "./api";
+import { resyncPush } from "./push";
 
 type MyProfile = Profile & { is_admin: boolean };
 
@@ -38,5 +39,6 @@ export async function initAuth() {
       // außerhalb des Callbacks laden (supabase-js-Empfehlung)
       setTimeout(loadProfile, 0);
     }
+    if (event === "SIGNED_IN") setTimeout(resyncPush, 0);
   });
 }
