@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  database:
+    name: DB-Migrationen + pgTAP-Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Supabase lokal starten (nur DB-relevante Dienste)
+        run: npx supabase start -x studio,imgproxy,vector,logflare,mailpit,realtime,storage-api,edge-runtime,supavisor,postgres-meta
+      - name: pgTAP-Tests
+        run: npx supabase test db
+      - name: Supabase stoppen
+        if: always()
+        run: npx supabase stop --no-backup

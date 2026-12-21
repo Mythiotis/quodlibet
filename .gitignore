@@ -1,0 +1,9 @@
+node_modules/
+dist/
+content/
+.env*
+!.env.example
+*.dump
+*.sql.gz
+supabase/.temp/
+supabase/.branches/
