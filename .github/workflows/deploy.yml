@@ -1,0 +1,52 @@
+name: Deploy (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+    paths: ["app/**", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+        working-directory: app
+      - run: npm run check
+        working-directory: app
+      # Nutzt app/.env.production (nur öffentliche Werte: URL + publishable key)
+      - run: npm run build
+        working-directory: app
+      - name: Sicherheitsnetz – kein Secret Key im Bundle
+        run: |
+          if grep -rE "sb_secret_[A-Za-z0-9_-]{10,}" app/dist; then
+            echo "::error::Secret Key im Build gefunden!"; exit 1
+          fi
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: app/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

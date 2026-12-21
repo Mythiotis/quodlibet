@@ -1,0 +1,39 @@
+import type { Session } from "@supabase/supabase-js";
+import { supabase } from "./supabase";
+import type { Profile } from "./api";
+
+type MyProfile = Profile & { is_admin: boolean };
+
+export const auth = $state<{ ready: boolean; session: Session | null; profile: MyProfile | null }>({
+  ready: false,
+  session: null,
+  profile: null,
+});
+
+export async function loadProfile() {
+  const uid = auth.session?.user.id;
+  if (!uid) {
+    auth.profile = null;
+    return;
+  }
+  const { data } = await supabase
+    .from("profiles")
+    .select("id, username, display_name, avatar_emoji, avatar_color, elo, is_admin")
+    .eq("id", uid)
+    .single();
+  auth.profile = (data as MyProfile) ?? null;
+}
+
+export async function initAuth() {
+  const { data } = await supabase.auth.getSession();
+  auth.session = data.session;
+  await loadProfile();
+  auth.ready = true;
+  supabase.auth.onAuthStateChange((event, session) => {
+    auth.session = session;
+    if (event === "SIGNED_IN" || event === "SIGNED_OUT" || event === "USER_UPDATED") {
+      // außerhalb des Callbacks laden (supabase-js-Empfehlung)
+      setTimeout(loadProfile, 0);
+    }
+  });
+}

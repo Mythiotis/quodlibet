@@ -7,9 +7,16 @@
     "db:start": "supabase start",
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
-    "db:test": "supabase test db"
+    "db:test": "supabase test db",
+    "test": "vitest run scripts",
+    "import": "node --env-file-if-exists=.env.local --import tsx scripts/import-questions.ts",
+    "app:dev": "npm --prefix app run dev",
+    "app:build": "npm --prefix app run build"
   },
   "devDependencies": {
-    "supabase": "^3.7.0"
+    "@supabase/supabase-js": "^2.121.0",
+    "supabase": "^3.7.0",
+    "tsx": "^4.23.16",
+    "vitest": "^5.1.2"
   }
 }

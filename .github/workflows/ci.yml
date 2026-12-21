@@ -26,3 +26,19 @@ jobs:
       - name: Supabase stoppen
         if: always()
         run: npx supabase stop --no-backup
+
+  scripts-and-app:
+    name: Import-Validator + App-Typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm ci
+        working-directory: app
+      - run: npm run check
+        working-directory: app

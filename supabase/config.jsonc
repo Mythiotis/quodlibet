@@ -157,7 +157,7 @@
 
     // Store analytical data in S3 for running ETL jobs over Iceberg Catalog
     // This feature is only available on the hosted platform.
-    "analytics": {
+  "analytics": {
       "enabled": false,
       "max_namespaces": 5,
       "max_tables": 10,
@@ -447,6 +447,12 @@
       // Allow dynamic client registration
       "allow_dynamic_registration": false
     }
+  },
+
+  // Edge Functions: JWT-Prüfung erfolgt im Code (neue publishable/secret Keys).
+  "functions": {
+    "redeem-invite": { "verify_jwt": false },
+    "admin-users": { "verify_jwt": false }
   },
 
   "edge_runtime": {

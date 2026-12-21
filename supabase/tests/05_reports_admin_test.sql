@@ -2,6 +2,11 @@
 begin;
 select no_plan();
 
+-- unabhängig von lokalen Spieldaten (alles wird am Ende zurückgerollt)
+delete from public.question_reports;
+delete from public.duels;
+delete from auth.users;
+
 select tests.create_user('mia') as a \gset
 select tests.create_user('noah') as b \gset
 select tests.create_user('olga') as c \gset

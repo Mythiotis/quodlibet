@@ -7,3 +7,5 @@ content/
 *.sql.gz
 supabase/.temp/
 supabase/.branches/
+# Öffentliche Build-Werte (nur URL + publishable key)
+!app/.env.production
