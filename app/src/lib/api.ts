@@ -105,6 +105,20 @@ export type AnswerResult = {
   opp: { choice: number | null; correct: boolean; time_ms: number; name: string } | null;
 };
 
+/** Übungsmodus (nur Admin): Frage ohne Lösung */
+export type PracticeQuestion = {
+  practice_id: number;
+  question_id: number;
+  category: Category;
+  difficulty: number;
+  text: string;
+  answers: { index: number; text: string }[];
+  time_limit_s: number;
+  progress: { done: number; correct: number; answered: number };
+  total: number;
+};
+export type PracticeResult = Omit<AnswerResult, "next" | "opp">;
+
 export type LeaderboardRow = {
   user_id: string;
   username: string;
@@ -153,6 +167,7 @@ const MESSAGES: Record<string, string> = {
   QUESTION_NOT_SERVED: "Diese Frage ist noch nicht dran.",
   ALREADY_ANSWERED: "Diese Frage hast du schon beantwortet.",
   INVALID_CHOICE: "Ungültige Antwort.",
+  NO_QUESTIONS: "In dieser Auswahl gibt es keine aktiven Fragen.",
   CANNOT_DECLINE: "Ablehnen ist nicht mehr möglich.",
   NOT_ANSWERED: "Du kannst nur Fragen melden, die du beantwortet hast.",
   ALREADY_REPORTED: "Du hast diese Frage schon gemeldet. Danke!",
@@ -290,6 +305,11 @@ export const adminApi = {
       p_difficulty: q.difficulty, p_category: q.category.id,
     }),
   questionStats: () => rpc<QuestionStats>("admin_question_stats"),
+  practiceNext: (category: number | null) =>
+    rpc<PracticeQuestion>("practice_next", { p_category: category }),
+  practiceAnswer: (id: number, choice: number | null) =>
+    rpc<PracticeResult>("practice_answer", { p_id: id, p_choice: choice }),
+  practiceReset: () => rpc<void>("practice_reset"),
   async resetPassword(userId: string): Promise<string> {
     const { data, error } = await supabase.functions.invoke("admin-users", {
       body: { action: "reset_password", user_id: userId },

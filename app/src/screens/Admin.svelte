@@ -160,6 +160,8 @@
       </div>
     {/each}
   {:else if tab === "questions"}
+    <a href="#/practice" class="btn secondary">🎓 Üben ohne Gegner</a>
+    <p class="small muted">Zählt für nichts (kein Elo, keine Statistik). Fehler beim Üben über „Frage melden“ – landen hier unter Meldungen.</p>
     <p class="small muted">Aktive Fragen pro Kategorie (Stufe 1 / 2 / 3). Für ein Duell braucht eine Kategorie mindestens 3.</p>
     {#each stats as s (s.category.id)}
       <div class="card row small">

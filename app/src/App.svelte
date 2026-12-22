@@ -14,6 +14,7 @@
   import Stats from "./screens/Stats.svelte";
   import Profile from "./screens/Profile.svelte";
   import Admin from "./screens/Admin.svelte";
+  import Practice from "./screens/Practice.svelte";
 
   const PUBLIC = new Set(["login", "join"]);
 
@@ -30,7 +31,7 @@
     if (auth.session) api.touchActivity().catch(() => {});
   });
 
-  let showNav = $derived(auth.session && router.route.name !== "play");
+  let showNav = $derived(auth.session && router.route.name !== "play" && router.route.name !== "practice");
 </script>
 
 {#if !auth.ready}
@@ -48,6 +49,7 @@
     {:else if router.route.name === "stats"}<Stats />
     {:else if router.route.name === "profile"}<Profile />
     {:else if router.route.name === "admin" && auth.profile?.is_admin}<Admin />
+    {:else if router.route.name === "practice" && auth.profile?.is_admin}<Practice />
     {:else}
       <div class="page center stack">
         <Owl mood="thinking" />

@@ -1,5 +1,5 @@
 // Minimaler Hash-Router (GitHub Pages kennt keine SPA-Weiterleitungen).
-// Routen: #/  #/login  #/join?code=…  #/new  #/duel/<id>  #/play/<id>  #/ranking  #/stats  #/profile  #/admin
+// Routen: #/  #/login  #/join?code=…  #/new  #/duel/<id>  #/play/<id>  #/ranking  #/stats  #/profile  #/admin  #/practice
 
 export type Route = { name: string; params: Record<string, string>; query: URLSearchParams };
 
