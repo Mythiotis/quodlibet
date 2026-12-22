@@ -53,6 +53,13 @@ update public.profiles set is_admin = true where username = '<dein-benutzername>
 ```
 Weitere Leute lädst du dann im App-Bereich **Admin → Einladungen** ein.
 
+### 5. Wachhalten & Backups (privates Repo)
+Supabase Free pausiert nach ~7 Tagen ohne Datenbankzugriff. Ein täglicher Workflow fragt die
+Datenbank ab und legt ein Backup (30 Tage) als Artefakt ab. Er liegt bewusst **nicht** hier,
+sondern im privaten Repo `Mythiotis/quodlibet-ops`: Öffentliche Repos verlieren geplante
+Workflows nach 60 Tagen ohne Commit, und ihre Artefakte könnte jeder GitHub-Nutzer laden.
+Einrichtung und Wiederherstellung: README im Ops-Repo (dort ein Secret `DATABASE_URL` setzen).
+
 ## Fragen importieren
 1. `.env.example` nach `.env.local` kopieren und den **Secret Key** eintragen
    (Dashboard → Project Settings → API Keys). `.env.local` wird nie committet.
