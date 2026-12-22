@@ -7,7 +7,10 @@
   let pstate = $state<PushState | "loading">("loading");
   let busy = $state(false);
   let error = $state("");
-  let dismissed = $state(localStorage.getItem("pushHintDismissed") === "1");
+  // „Später“ blendet den Hinweis für eine Woche aus, nicht für immer
+  const SNOOZE_MS = 7 * 24 * 3600 * 1000;
+  const snoozedAt = Number(localStorage.getItem("pushHintSnoozedAt") ?? 0);
+  let dismissed = $state(Date.now() - snoozedAt < SNOOZE_MS);
 
   $effect(() => {
     getPushState().then((s) => (pstate = s));
@@ -34,7 +37,7 @@
   }
   function later() {
     dismissed = true;
-    localStorage.setItem("pushHintDismissed", "1");
+    localStorage.setItem("pushHintSnoozedAt", String(Date.now()));
   }
 </script>
 
@@ -49,6 +52,15 @@
       </div>
       <button class="btn peach small" disabled={busy} onclick={on}>Benachrichtigungen aktivieren</button>
       {#if error}<div class="error small">{error}</div>{/if}
+    </div>
+  {:else if pstate === "ios-needs-install" && !dismissed}
+    <div class="notice stack small">
+      <div class="row">
+        <strong>🔔 Benachrichtigungen aufs iPhone?</strong>
+        <span class="spacer"></span>
+        <button class="btn ghost small" onclick={later}>Später</button>
+      </div>
+      <span>Geht nur in der installierten App: in Safari auf <b>Teilen</b> (□↑) → <b>„Zum Home-Bildschirm“</b>, dann Quodlibet über das neue Icon öffnen.</span>
     </div>
   {/if}
 {:else}

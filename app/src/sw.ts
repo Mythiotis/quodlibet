@@ -25,7 +25,7 @@ self.addEventListener("push", (event) => {
     self.registration.showNotification(msg.title ?? "Quodlibet", {
       body: msg.body ?? "",
       icon: scope + "pwa-192x192.png",
-      badge: scope + "pwa-64x64.png",
+      badge: scope + "badge-96x96.png", // einfarbig + transparent, sonst zeigt Android ein Quadrat
       tag: msg.tag,
       data: { url: msg.url ?? scope },
     }),

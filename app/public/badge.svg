@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Benachrichtigungs-Badge (Android): einfarbige Eulen-Silhouette auf transparentem Grund.
+       Android nutzt nur den Alphakanal; Augen und Hutkante sind ausgespart. -->
+  <defs>
+    <mask id="m">
+      <rect width="512" height="512" fill="#000"/>
+      <ellipse cx="256" cy="300" rx="150" ry="160" fill="#fff"/>
+      <path d="M130 190 L150 92 L208 160 Z" fill="#fff"/>
+      <path d="M382 190 L362 92 L304 160 Z" fill="#fff"/>
+      <path d="M146 118 L256 72 L366 118 L256 164 Z" fill="#fff"/>
+      <!-- Augen ausgespart, Pupillen bleiben -->
+      <circle cx="198" cy="232" r="56" fill="#000"/>
+      <circle cx="314" cy="232" r="56" fill="#000"/>
+      <circle cx="206" cy="238" r="26" fill="#fff"/>
+      <circle cx="306" cy="238" r="26" fill="#fff"/>
+      <!-- Spalt zwischen Hut und Kopf -->
+      <path d="M150 128 L256 172 L362 128" stroke="#000" stroke-width="12" fill="none"/>
+    </mask>
+  </defs>
+  <rect width="512" height="512" fill="#fff" mask="url(#m)"/>
+</svg>
