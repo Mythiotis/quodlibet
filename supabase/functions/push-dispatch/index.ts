@@ -67,7 +67,7 @@ Deno.serve(async (req) => {
           {
             vapidDetails: { subject: APP_URL, publicKey: vapidPublic, privateKey: vapidPrivate },
             TTL: 86400,
-            urgency: "normal",
+            urgency: "high", // sonst halten Android (Doze) und iOS die Nachricht im Energiesparmodus zurück
             contentEncoding: "aes128gcm",
             ...(n.duel_id ? { topic: n.duel_id.replaceAll("-", "") } : {}),
           },

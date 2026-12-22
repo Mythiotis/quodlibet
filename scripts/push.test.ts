@@ -31,7 +31,7 @@ describe("Web Push (wie in push-dispatch)", () => {
         {
           vapidDetails: { subject: APP_URL, publicKey: vapid.publicKey, privateKey: vapid.privateKey },
           TTL: 86400,
-          urgency: "normal",
+          urgency: "high",
           contentEncoding: "aes128gcm",
           topic: duelId.replaceAll("-", ""),
         },
