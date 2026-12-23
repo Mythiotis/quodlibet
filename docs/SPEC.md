@@ -63,7 +63,19 @@ Film/Theater und Sport fallen weg.
 - Genau eine richtige Antwort. Die falschen Antworten sind plausibel, aber eindeutig falsch.
 - Schwierigkeit 1–3. Jede Runde mischt nach Möglichkeit 1 + 2 + 3.
 - Jede Frage hat eine Erklärung (1–3 Sätze) und möglichst eine Quelle (URL).
-- **Gleicher Maßstab für alle Religionen und Gruppen:** Kritische Themen sind erlaubt, z. B. Inquisition, Missbrauchsskandal, Kreuzzüge, Scharia-Rechtsprechung, religiöse Konflikte. Für die eigene Kirche gilt dabei derselbe Ton wie für andere. Nicht erlaubt sind Fragen, deren Zweck es ist, eine Gruppe als Ganzes herabzusetzen, und Pauschalisierungen von Teilgruppen auf alle („die Muslime“, „jüdische Kinder“). Umfragewerte nur mit Land, Jahr und Quelle, sonst sind sie weder zeitlos noch eindeutig richtig.
+- **Gleicher Maßstab für alle Religionen und Gruppen.** Kritische Themen sind erlaubt, zum Beispiel Inquisition, Kreuzzüge, Missbrauch und seine Vertuschung, Scharia-Recht und religiöse Konflikte. „Gleicher Maßstab“ heißt nicht gleich viele kritische Fragen pro Religion. Es heißt, dass bei jeder Religion dieselben Prüfungen angelegt werden:
+  1. **Ebene benennen.** Jede kritische Frage gehört zu genau einer Ebene, und die Erklärung macht diese Ebene klar:
+     - **Norm:** Was Lehre, Recht oder heilige Texte gebieten oder erlauben, zum Beispiel ein Gesetz zum Heiratsalter, ein Koranvers oder ein Kirchenrecht.
+     - **Institution:** Wie die Leitung handelt, zum Beispiel wenn sie Täter versetzt, Akten verschwinden lässt oder Andersgläubige verfolgen lässt.
+     - **Einzelne:** Taten einzelner Mitglieder gegen die Regeln ihrer eigenen Religion.
+
+     Eine Tat von Einzelnen wird nie als Norm dargestellt. Wo eine Norm Schaden erlaubt, ist das schwerer, als wenn Einzelne gegen eine Norm verstoßen, und die Frage darf das auch so sagen.
+  2. **Tauschprobe.** Würde die Frage mit derselben Wortwahl, demselben Ton und derselben Quellenstrenge geschrieben, wenn man die Religion austauscht? Wenn nicht, wird sie umformuliert oder gestrichen. Beschönigungen („umstritten“, „im Kontext“) und Zuspitzungen („Skandal“, „Gräuel“) werden für alle Religionen gleich behandelt.
+  3. **Vergleichsbasis.** Wo es Daten gibt, nennt die Erklärung, wie häufig etwas anderswo vorkommt, etwa in anderen Institutionen, in der Gesamtbevölkerung oder in anderen Ländern. Eine Häufigkeit ist kein Beleg für eine Eigenschaft der Religion, wenn sie nicht höher liegt als anderswo.
+  4. **Gegenstimmen aus der eigenen Tradition.** Wo es sie gibt, erwähnt die Erklärung Kritik oder Reformen aus derselben Religion, etwa Gelehrte, Konzilien oder Gerichtsurteile. Das gilt für alle Religionen gleich.
+  5. **Quellen.** Für kritische Aussagen gelten bei allen Religionen dieselben Anforderungen: Primärtext, Gesetzestext, Studie oder Umfrage mit Land, Jahr und Herausgeber. Stammt eine Bewertung von einer Interessenorganisation wie HRW oder einer Kirche, nennt die Erklärung sie als deren Bewertung und nicht als Tatsache.
+
+  Nicht erlaubt sind Fragen, deren Zweck es ist, eine Gruppe als Ganzes herabzusetzen, und Verallgemeinerungen von einer Teilgruppe auf alle („die Muslime“, „die Priester“).
 
 **Startmenge:** Ein Duell braucht 18 verschiedene Fragen. Eine Kategorie wird nur angeboten, wenn sie mindestens 3 Fragen enthält, die beide Spieler noch nicht gesehen haben.
 - Für die Entwicklung kommt ein **lokaler Seed mit Dummy-Fragen** („Testfrage 7 …“) ins Repo. Das ist unkritisch, weil diese Fragen produktiv nie auftauchen.
